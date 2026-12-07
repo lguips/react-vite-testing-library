@@ -1,50 +1,34 @@
-# React + TypeScript + Vite
+# react-vite-testing-library
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Projeto de estudo para praticar testes em React com Testing Library e automatizar a checagem do código com GitHub Actions.
 
-Currently, two official plugins are available:
+A aplicação é pequena de propósito: ela busca uma tarefa na API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com/) com axios e mostra o título na tela. O foco do projeto está no que existe em volta dela.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Demo:** https://lguips.github.io/react-vite-testing-library/
 
-## Expanding the ESLint configuration
+## O que tem aqui
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **Testes** com Jest e Testing Library, com a chamada do axios simulada (mock), em `src/App.spec.tsx`.
+- **Husky**, que roda testes e lint antes de cada commit.
+- **GitHub Actions**: um workflow roda lint, testes e build a cada push e pull request, e outro publica no GitHub Pages quando algo entra na `main`.
+- **ESLint** com as regras do TypeScript e do React Hooks.
 
-- Configure the top-level `parserOptions` property like this:
+## Stack
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+React 18, TypeScript, Vite, Jest, Testing Library, axios, ESLint e Husky.
+
+## Como rodar
+
+```bash
+npm install
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Testes e qualidade
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```bash
+npm run test       # roda os testes
+npm run test:cov   # testes com cobertura
+npm run lint       # ESLint
+npm run build      # checagem de tipos e build de produção
 ```
